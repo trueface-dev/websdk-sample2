@@ -96,7 +96,8 @@
   transform: translate(-50%, -50%);
   width: min(70vw, 250px);
   height: min(92vw, 330px);
-  border: 1.5px solid rgba(250, 248, 245, 0.5);
+  --tf-bracket: var(--tf-paper);
+  border: 1px solid rgba(250, 248, 245, 0.28);
   border-radius: 14px;
   background: transparent;
   box-shadow: 0 0 0 9999px rgba(26, 23, 20, 0.74);
@@ -106,53 +107,36 @@
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Corner brackets, drawn outside the frame. */
-.trueface-oval-guide::before,
-.trueface-oval-guide::after {
+/* Four corner brackets, drawn just outside the frame. Eight thin gradients in
+   one pseudo-element, so the bracket colour is a single custom property the
+   state classes below can retint. */
+.trueface-oval-guide::before {
   content: '';
   position: absolute;
-  width: 26px;
-  height: 26px;
-  border-color: var(--tf-paper);
-  border-style: solid;
-  transition: border-color 0.25s ease;
-}
-
-.trueface-oval-guide::before {
-  top: -7px;
-  left: -7px;
-  border-width: 2px 0 0 2px;
-  border-radius: 4px 0 0 0;
-}
-
-.trueface-oval-guide::after {
-  right: -7px;
-  bottom: -7px;
-  border-width: 0 2px 2px 0;
-  border-radius: 0 0 4px 0;
+  inset: -7px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--tf-bracket), var(--tf-bracket)) 0 0 / 2px 24px no-repeat,
+    linear-gradient(var(--tf-bracket), var(--tf-bracket)) 0 0 / 24px 2px no-repeat,
+    linear-gradient(var(--tf-bracket), var(--tf-bracket)) 100% 0 / 2px 24px no-repeat,
+    linear-gradient(var(--tf-bracket), var(--tf-bracket)) 100% 0 / 24px 2px no-repeat,
+    linear-gradient(var(--tf-bracket), var(--tf-bracket)) 0 100% / 2px 24px no-repeat,
+    linear-gradient(var(--tf-bracket), var(--tf-bracket)) 0 100% / 24px 2px no-repeat,
+    linear-gradient(var(--tf-bracket), var(--tf-bracket)) 100% 100% / 2px 24px no-repeat,
+    linear-gradient(var(--tf-bracket), var(--tf-bracket)) 100% 100% / 24px 2px no-repeat;
+  transition: background 0.25s ease;
 }
 
 .trueface-oval-guide.valid,
 .trueface-oval-guide.action {
-  border-color: rgba(250, 248, 245, 0.85);
-  box-shadow: 0 0 0 9999px rgba(26, 23, 20, 0.74), 0 0 0 1px var(--tf-accent);
-}
-
-.trueface-oval-guide.valid::before,
-.trueface-oval-guide.valid::after,
-.trueface-oval-guide.action::before,
-.trueface-oval-guide.action::after {
-  border-color: #6ee7b7;
+  --tf-bracket: #6ee7b7;
+  border-color: rgba(250, 248, 245, 0.45);
 }
 
 .trueface-oval-guide.error {
-  border-color: rgba(255, 210, 210, 0.9);
+  --tf-bracket: #fca5a5;
+  border-color: rgba(255, 210, 210, 0.5);
   box-shadow: 0 0 0 9999px rgba(38, 16, 16, 0.8);
-}
-
-.trueface-oval-guide.error::before,
-.trueface-oval-guide.error::after {
-  border-color: #fca5a5;
 }
 
 /* The stock theme sweeps a scanning line across the target. Removed here, to

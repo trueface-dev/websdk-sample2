@@ -62,10 +62,17 @@ preview reads backwards.
 
 What this theme changes, beyond colour:
 
-- **Guidance panel moved to the bottom** and made an opaque, left-aligned card;
-  the stock theme floats a centred glass panel at the top.
+- **Guidance panel is a footer band, not an overlay.** The stock theme floats a
+  centred glass panel over the top of the video. Anchoring an opaque panel over
+  the bottom instead covered the subject's chin, so the overlay is laid out as
+  a flex column — `flex-direction: column` on `.trueface-overlay`, using the
+  `display:flex` the SDK already sets inline — with the camera taking the
+  remaining space above it. Measured: 452px camera + 86px panel = the
+  container's 538px content box, no overlap.
 - **Face target is a bracketed rounded rectangle**, not a dashed ellipse
-  (`border-radius: 14px` with `::before`/`::after` corner brackets).
+  (`border-radius: 14px`, plus four corner brackets drawn as eight thin
+  gradients in a single `::before`, retinted per state via one custom
+  property).
 - **Scanning line removed** (`display: none`) — SDK chrome can be dropped, not
   just recoloured.
 - **Tips list rendered as ruled rows** rather than separate raised cards.
@@ -93,5 +100,12 @@ Checked against the live CDN build in headless Chrome:
 - hosted `v0.2.0` loads; the wasm core instantiates and reports 17 exports
 - minification is non-destructive — geometry, the blink latch, AES-GCM payload
   encryption and gRPC-Web framing all behave after terser
-- the theme wins: panel anchored bottom, paper background, rounded-rect target,
-  scanner hidden
+- the theme wins over the stock look: panel in its own band, paper background,
+  rounded-rect target, scanner hidden
+- layout geometry measured from the live DOM: the prompt panel does not overlap
+  the video, and the target sits clear of both
+
+![The custom theme, mid-challenge](custom-ui-preview.png)
+
+The preview above is rendered from the real SDK DOM; the camera band is a
+stand-in gradient, since headless Chrome has no camera.
